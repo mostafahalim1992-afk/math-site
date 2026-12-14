@@ -26,7 +26,7 @@ export const ICON = {
 
 export const NAV = [
   { id: "home", href: "index.html", en: "Home", ar: "الرئيسية", icon: "home" },
-  { id: "work", href: "work.html", en: "My work", ar: "شغلي", icon: "work" },
+  { id: "work", href: "work.html", en: "How I teach", ar: "طريقة الشرح", icon: "book" },
   { id: "request", href: "request.html", en: "Book a lesson", ar: "اطلب حصة", icon: "form" },
   { id: "contact", href: "contact.html", en: "Contact", ar: "تواصل", icon: "chat" },
   { id: "account", href: "account.html", en: "My account", ar: "حسابي", icon: "user" }
@@ -112,7 +112,7 @@ export function mountChrome(active) {
       <div class="wrap footer-in">
         <div class="footer-links">
           <a href="index.html">${t("Home", "الرئيسية")}</a>
-          <a href="work.html">${t("My work", "شغلي")}</a>
+          <a href="work.html">${t("How I teach", "طريقة الشرح")}</a>
           <a href="request.html">${t("Book a lesson", "اطلب حصة")}</a>
           <a href="contact.html">${t("Contact", "تواصل")}</a>
           <a href="account.html">${t("Student account", "حساب الطالب")}</a>
