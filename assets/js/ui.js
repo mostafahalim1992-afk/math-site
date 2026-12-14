@@ -115,7 +115,7 @@ export function mountChrome(active) {
   if (isDemo) {
     const bar = document.createElement("div");
     bar.className = "demo-bar";
-    bar.textContent = "وضع معاينة: الموقع بيشتغل ببيانات تجريبية على الجهاز ده — مفيش حاجة اتنشرت ولا اتبعتت.";
+    bar.textContent = "وضع معاينة: البيانات اللي هنا تجريبية وبتتخزن على الجهاز ده لوحده — والطلبات اللي بتبعتها من الفورم مش بتوصل لمستر مصطفى لحد ما نوصل الموقع بقاعدة البيانات.";
     document.body.prepend(bar);
   }
 }
