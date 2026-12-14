@@ -126,8 +126,8 @@ export function mountChrome(active) {
     let bar = document.querySelector(".demo-bar");
     if (!bar) { bar = document.createElement("div"); bar.className = "demo-bar"; document.body.prepend(bar); }
     bar.textContent = t(
-      "Preview: the data here is sample data saved in this browser only, and requests you send from the form do not reach Mr. Mostafa until the site is connected to its database.",
-      "وضع معاينة: البيانات اللي هنا تجريبية وبتتخزن على الجهاز ده لوحده — والطلبات اللي بتبعتها من الفورم مش بتوصل لمستر مصطفى لحد ما نوصل الموقع بقاعدة البيانات."
+      "Preview: sample data, saved in this browser only. Form requests do not reach Mr. Mostafa until the site is connected to its database.",
+      "وضع معاينة: بيانات تجريبية على الجهاز ده بس — والطلبات مش بتوصل لمستر مصطفى لحد ما نوصل الموقع بقاعدة البيانات."
     );
   }
 }

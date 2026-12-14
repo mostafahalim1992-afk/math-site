@@ -87,10 +87,15 @@ button{font-family:inherit}
 .brand-logo .brand-mark{width:100%; height:100%; box-shadow:none; border-radius:0; display:grid; place-items:center}
 /* الإنجليزي: خط لاتيني أنضف، وCairo احتياطي للعربي جواه */
 html[lang="en"] body{font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Cairo",sans-serif}
+.hero-banner{width:100%; height:auto; border-radius:16px; display:block; margin-bottom:14px; box-shadow:0 10px 26px rgba(13,31,51,.14)}
 .hero h1 span{display:block}
 .hero h1 span:first-child{color:var(--ink)}
 .hero h1 span.hl{color:var(--brand-2)}
-html[lang="en"] .hero h1{font-size:33px; line-height:1.18}
+html[lang="en"] .hero h1{font-size:29px; line-height:1.16}
+html[lang="en"] .hero{padding-top:14px}
+html[lang="en"] .hero .lead{font-size:14.5px; line-height:1.62}
+html[lang="en"] .hero .chips{margin-top:10px}
+html[lang="en"] .hero-cta{margin-top:12px; gap:8px}
 html[lang="en"] .brand-name{font-size:16px}
 
 /* ---------- أزرار ---------- */
