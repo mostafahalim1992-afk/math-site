@@ -1,11 +1,15 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>حساب الطالب | مستر مصطفى</title>
-<meta name="description" content="حساب الطالب: سجّل دخولك وشوف طلباتك وردود مستر مصطفى عليها.">
+<script>
+  try { var l = localStorage.getItem("mh_lang_v1"); if (l !== "ar") l = "en"; document.documentElement.lang = l; document.documentElement.dir = (l === "ar" ? "rtl" : "ltr"); } catch (e) {}
+</script>
+<title>Student account | Mr. Mostafa</title>
+<meta name="description" content="Student account: sign in to see your lesson requests and Mr. Mostafa's replies.">
 <meta name="theme-color" content="#0B4A8F">
+<link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -16,77 +20,77 @@
 
 <main>
   <section class="wrap hero">
-    <p class="eyebrow">حساب الطالب</p>
-    <h1>طلباتك وردودي في مكان واحد</h1>
-    <p class="lead">سجّل بحسابك عشان تتابع طلبك وتشوف ردي عليه، وتلاقي كل حاجة محفوظة.</p>
+    <p class="eyebrow" data-ar="حساب الطالب">Student account</p>
+    <h1 data-ar="طلباتك وردودي في مكان واحد">Your requests and my replies, in one place</h1>
+    <p class="lead" data-ar="سجّل بحسابك عشان تتابع طلبك وتشوف ردي عليه، وتلاقي كل حاجة محفوظة.">Sign in to follow your request, read my reply, and keep everything saved.</p>
   </section>
 
   <section class="wrap" id="auth-area" style="padding-bottom:8px">
     <div class="tabs">
-      <button class="tab on" id="tab-in">تسجيل الدخول</button>
-      <button class="tab" id="tab-up">حساب جديد</button>
+      <button class="tab on" id="tab-in" data-ar="تسجيل الدخول">Sign in</button>
+      <button class="tab" id="tab-up" data-ar="حساب جديد">New account</button>
     </div>
 
     <form class="form-card" id="form-in">
       <div class="field">
-        <label for="in-email">الإيميل</label>
+        <label for="in-email" data-ar="الإيميل">Email</label>
         <input id="in-email" type="email" dir="ltr" autocomplete="email" placeholder="you@example.com">
-        <div class="err-msg">اكتب إيميل صحيح.</div>
+        <div class="err-msg" data-ar="اكتب إيميل صحيح.">Please write a valid email.</div>
       </div>
       <div class="field">
-        <label for="in-pass">كلمة السر</label>
+        <label for="in-pass" data-ar="كلمة السر">Password</label>
         <input id="in-pass" type="password" dir="ltr" autocomplete="current-password" placeholder="••••••••">
-        <div class="err-msg">كلمة السر ٦ حروف على الأقل.</div>
+        <div class="err-msg" data-ar="كلمة السر ٦ حروف على الأقل.">The password is at least 6 characters.</div>
       </div>
-      <button class="btn btn-primary btn-block" type="submit">دخول</button>
-      <p class="muted center mt-2">لسه معندكش حساب؟ <a href="#" id="go-up">اعمل حساب في ٢٠ ثانية</a></p>
+      <button class="btn btn-primary btn-block" type="submit" data-ar="دخول">Sign in</button>
+      <p class="muted center mt-2"><span data-ar="لسه معندكش حساب؟">No account yet?</span> <a href="#" id="go-up" data-ar="اعمل حساب في ٢٠ ثانية">Create one in 20 seconds</a></p>
     </form>
 
     <form class="form-card hidden" id="form-up">
       <div class="field">
-        <label for="up-name">الاسم</label>
-        <input id="up-name" type="text" autocomplete="name" placeholder="اسمك">
-        <div class="err-msg">اكتب اسمك.</div>
+        <label for="up-name" data-ar="الاسم">Name</label>
+        <input id="up-name" type="text" autocomplete="name" placeholder="Your name" data-ar-ph="اسمك">
+        <div class="err-msg" data-ar="اكتب اسمك.">Please write your name.</div>
       </div>
       <div class="field">
-        <label for="up-email">الإيميل</label>
+        <label for="up-email" data-ar="الإيميل">Email</label>
         <input id="up-email" type="email" dir="ltr" autocomplete="email" placeholder="you@example.com">
-        <div class="err-msg">اكتب إيميل صحيح.</div>
+        <div class="err-msg" data-ar="اكتب إيميل صحيح.">Please write a valid email.</div>
       </div>
       <div class="field">
-        <label for="up-pass">كلمة السر</label>
-        <input id="up-pass" type="password" dir="ltr" autocomplete="new-password" placeholder="٦ حروف على الأقل">
-        <div class="err-msg">كلمة السر ٦ حروف على الأقل.</div>
+        <label for="up-pass" data-ar="كلمة السر">Password</label>
+        <input id="up-pass" type="password" dir="ltr" autocomplete="new-password" placeholder="At least 6 characters" data-ar-ph="٦ حروف على الأقل">
+        <div class="err-msg" data-ar="كلمة السر ٦ حروف على الأقل.">The password is at least 6 characters.</div>
       </div>
-      <button class="btn btn-primary btn-block" type="submit">اعمل الحساب</button>
-      <p class="muted center mt-2">عندك حساب؟ <a href="#" id="go-in">سجّل دخول</a></p>
+      <button class="btn btn-primary btn-block" type="submit" data-ar="اعمل الحساب">Create the account</button>
+      <p class="muted center mt-2"><span data-ar="عندك حساب؟">Already have an account?</span> <a href="#" id="go-in" data-ar="سجّل دخول">Sign in</a></p>
     </form>
   </section>
 
   <section class="wrap section hidden" id="me-area" style="padding-top:6px">
     <div class="card">
       <div style="display:flex; align-items:center; gap:10px">
-        <span class="brand-mark" style="width:42px;height:42px">م</span>
+        <span class="brand-mark" style="width:42px;height:42px" id="me-mark">M</span>
         <div>
           <div class="card-title" style="margin:0" id="me-name">—</div>
           <p class="muted" id="me-email" dir="ltr">—</p>
         </div>
       </div>
       <div class="btn-row mt-3">
-        <a class="btn btn-primary btn-sm" href="request.html">اطلب حصة</a>
-        <button class="btn btn-ghost btn-sm" id="sign-out" type="button">تسجيل خروج</button>
+        <a class="btn btn-primary btn-sm" href="request.html" data-ar="اطلب حصة">Book a lesson</a>
+        <button class="btn btn-ghost btn-sm" id="sign-out" type="button" data-ar="تسجيل خروج">Sign out</button>
       </div>
     </div>
 
-    <div class="section-head mt-4"><h2>طلباتي</h2><span class="more" id="me-count"></span></div>
+    <div class="section-head mt-4"><h2 data-ar="طلباتي">My requests</h2><span class="more" id="me-count"></span></div>
     <div id="my-list" class="grid"></div>
     <div class="empty-card hidden" id="my-empty">
-      <h3>مفيش طلبات لسه</h3>
-      <p>ابعت أول طلب، وهتلاقيه هنا مع ردي عليه أول ما أرد.</p>
-      <a class="btn btn-primary btn-block mt-3" href="request.html">اطلب حصة</a>
+      <h3 data-ar="مفيش طلبات لسه">No requests yet</h3>
+      <p data-ar="ابعت أول طلب، وهتلاقيه هنا مع ردي عليه أول ما أرد.">Send your first request and it will appear here with my reply as soon as I answer.</p>
+      <a class="btn btn-primary btn-block mt-3" href="request.html" data-ar="اطلب حصة">Book a lesson</a>
     </div>
 
-    <p class="center mt-4"><a class="muted" href="admin.html">لوحة مستر مصطفى</a></p>
+    <p class="center mt-4"><a class="muted" href="admin.html" data-ar="لوحة مستر مصطفى">Mr. Mostafa's panel</a></p>
   </section>
 </main>
 
@@ -94,10 +98,13 @@
 <nav id="bottom-nav" class="bottom-nav"></nav>
 
 <script type="module">
-  import { mountChrome, toast, fmtDate, esc, arNum } from "./assets/js/ui.js";
+  import { toast, fmtDate, esc, arNum, initChrome } from "./assets/js/ui.js";
   import { store, STATUS } from "./assets/js/store.js";
-  import { isDemo } from "./assets/js/config.js";
-  mountChrome("account");
+  import { labelOf } from "./assets/js/config.js";
+  import { initLang, t } from "./assets/js/i18n.js";
+
+  initLang();
+  initChrome("account");
 
   const $ = (id) => document.getElementById(id);
   const tabIn = $("tab-in"), tabUp = $("tab-up"), formIn = $("form-in"), formUp = $("form-up");
@@ -120,8 +127,8 @@
     const okE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email), okP = pass.length >= 6;
     bad($("in-email"), !okE); bad($("in-pass"), !okP);
     if (!okE || !okP) return;
-    try { await store.signIn(email, pass); await refresh(); toast("أهلاً بيك 👋"); }
-    catch (err) { toast(err.message || "مش قادر أسجل دخول"); }
+    try { await store.signIn(email, pass); await refresh(); toast(t("Welcome back 👋", "أهلاً بيك 👋")); }
+    catch (err) { toast(err.message || t("Could not sign in", "مش قادر أسجل دخول")); }
   });
 
   formUp.addEventListener("submit", async (e) => {
@@ -130,11 +137,11 @@
     const okN = name.length >= 2, okE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email), okP = pass.length >= 6;
     bad($("up-name"), !okN); bad($("up-email"), !okE); bad($("up-pass"), !okP);
     if (!okN || !okE || !okP) return;
-    try { await store.signUp(email, pass, name); await refresh(); toast("الحساب اتعمل — أهلاً بيك"); }
-    catch (err) { toast(err.message || "مش قادر أعمل الحساب"); }
+    try { await store.signUp(email, pass, name); await refresh(); toast(t("Account created — welcome", "الحساب اتعمل — أهلاً بيك")); }
+    catch (err) { toast(err.message || t("Could not create the account", "مش قادر أعمل الحساب")); }
   });
 
-  $("sign-out").onclick = async () => { await store.signOut(); await refresh(); toast("خرجت من الحساب"); };
+  $("sign-out").onclick = async () => { await store.signOut(); await refresh(); toast(t("Signed out", "خرجت من الحساب")); };
 
   async function refresh() {
     const me = store.currentUser();
@@ -142,34 +149,36 @@
     $("me-area").classList.toggle("hidden", !me);
     if (!me) return;
 
-    $("me-name").textContent = me.name || "طالب";
+    $("me-mark").textContent = t("M", "م");
+    $("me-name").textContent = me.name || t("Student", "طالب");
     $("me-email").textContent = me.email;
     let rows = [];
     try { rows = await store.listMyRequests(); } catch { rows = []; }
-    $("me-count").textContent = rows.length ? arNum(rows.length) + " طلب" : "";
+    $("me-count").textContent = rows.length ? t(`${arNum(rows.length)} request${rows.length > 1 ? "s" : ""}`, `${arNum(rows.length)} طلب`) : "";
     $("my-empty").classList.toggle("hidden", rows.length > 0);
     $("my-list").innerHTML = rows.map(r => {
       const s = STATUS[r.status] || STATUS.new;
       return `
       <div class="req-item">
         <div class="req-top">
-          <span class="req-name">${esc(r.subject)} — ${esc(r.year)}</span>
-          <span class="pill pill-${s.tone}">${s.label}</span>
+          <span class="req-name">${esc(labelOf(r.subject))} — ${esc(labelOf(r.year))}</span>
+          <span class="pill pill-${s.tone}">${t(s.en, s.ar)}</span>
         </div>
         <div class="req-meta">
-          <span class="tag">${esc(r.board)}</span>
-          <span class="tag">${esc(r.need)}</span>
-          <span class="tag">${esc(r.payment)}</span>
+          <span class="tag">${esc(labelOf(r.board))}</span>
+          <span class="tag">${esc(labelOf(r.need))}</span>
+          <span class="tag">${esc(labelOf(r.payment))}</span>
           <span class="tag">${fmtDate(r.createdAt)}</span>
         </div>
         ${r.note ? `<div class="req-note">${esc(r.note)}</div>` : ""}
-        ${r.reply ? `<div class="req-reply"><span class="lbl">رد مستر مصطفى</span>${esc(r.reply)}</div>`
-                  : `<p class="muted mt-2">لسه مفيش رد — هتلاقيه هنا أول ما أرد عليك.</p>`}
+        ${r.reply ? `<div class="req-reply"><span class="lbl">${t("Reply from Mr. Mostafa", "رد مستر مصطفى")}</span>${esc(r.reply)}</div>`
+                  : `<p class="muted mt-2">${t("No reply yet — it will appear here as soon as I answer.", "لسه مفيش رد — هتلاقيه هنا أول ما أرد عليك.")}</p>`}
         <div class="req-foot"><span class="req-code">${esc(r.code || "")}</span></div>
       </div>`;
     }).join("");
   }
   await refresh();
+  document.addEventListener("langchange", refresh);
 </script>
 </body>
 </html>

@@ -1,11 +1,15 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>لوحة مستر مصطفى | طلبات الطلبة</title>
+<script>
+  try { var l = localStorage.getItem("mh_lang_v1"); if (l !== "ar") l = "en"; document.documentElement.lang = l; document.documentElement.dir = (l === "ar" ? "rtl" : "ltr"); } catch (e) {}
+</script>
+<title>Mr. Mostafa's panel | Student requests</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0B4A8F">
+<link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -16,50 +20,48 @@
 
 <main>
   <section class="wrap hero">
-    <p class="eyebrow">لوحة المستر</p>
-    <h1>كل الطلبات في مكان واحد</h1>
-    <p class="lead">تشوف الطلب، تكتب الرد، والطالب يلاقيه في حسابه على الموقع.</p>
+    <p class="eyebrow" data-ar="لوحة المستر">Teacher panel</p>
+    <h1 data-ar="كل الطلبات في مكان واحد">Every request in one place</h1>
+    <p class="lead" data-ar="تشوف الطلب، تكتب الرد، والطالب يلاقيه في حسابه على الموقع.">You read the request, write the reply, and the student finds it in their account on the site.</p>
   </section>
 
-  <!-- بوابة الدخول -->
   <section class="wrap" id="gate" style="padding-bottom:8px">
     <form class="form-card" id="gate-form">
-      <h3 class="card-title">دخول المستر</h3>
-      <p class="muted" style="margin-bottom:12px">بإيميلك وكلمة السر بتوع حسابك على الموقع.</p>
+      <h3 class="card-title" data-ar="دخول المستر">Teacher sign-in</h3>
+      <p class="muted" style="margin-bottom:12px" data-ar="بإيميلك وكلمة السر بتوع حسابك على الموقع.">Use the email and password of your account on the site.</p>
       <div class="field">
-        <label for="a-email">الإيميل</label>
+        <label for="a-email" data-ar="الإيميل">Email</label>
         <input id="a-email" type="email" dir="ltr" placeholder="mostafahalim1992@gmail.com">
-        <div class="err-msg">اكتب إيميل صحيح.</div>
+        <div class="err-msg" data-ar="اكتب إيميل صحيح.">Please write a valid email.</div>
       </div>
       <div class="field">
-        <label for="a-pass">كلمة السر</label>
+        <label for="a-pass" data-ar="كلمة السر">Password</label>
         <input id="a-pass" type="password" dir="ltr" placeholder="••••••••">
-        <div class="err-msg">كلمة السر ٦ حروف على الأقل.</div>
+        <div class="err-msg" data-ar="كلمة السر ٦ حروف على الأقل.">The password is at least 6 characters.</div>
       </div>
-      <button class="btn btn-primary btn-block" type="submit">دخول</button>
-      <button class="btn btn-soft btn-block mt-2 hidden" id="demo-enter" type="button">دخول تجريبي كمستر مصطفى</button>
+      <button class="btn btn-primary btn-block" type="submit" data-ar="دخول">Sign in</button>
+      <button class="btn btn-soft btn-block mt-2 hidden" id="demo-enter" type="button" data-ar="دخول تجريبي كمستر مصطفى">Demo sign-in as Mr. Mostafa</button>
     </form>
   </section>
 
-  <!-- اللوحة -->
   <section class="wrap hidden" id="dash" style="padding-bottom:8px">
     <div class="card">
       <div style="display:flex; align-items:center; gap:10px">
-        <span class="brand-mark" style="width:42px;height:42px">م</span>
+        <span class="brand-mark" style="width:42px;height:42px" id="dash-mark">M</span>
         <div style="min-width:0">
-          <div class="card-title" style="margin:0">أهلاً مستر مصطفى</div>
+          <div class="card-title" style="margin:0" id="dash-hello" data-ar="أهلاً مستر مصطفى">Welcome, Mr. Mostafa</div>
           <p class="muted" id="dash-email" dir="ltr">—</p>
         </div>
       </div>
       <div class="chips mt-2" id="dash-stats"></div>
-      <button class="btn btn-ghost btn-sm mt-3" id="a-out" type="button">تسجيل خروج</button>
+      <button class="btn btn-ghost btn-sm mt-3" id="a-out" type="button" data-ar="تسجيل خروج">Sign out</button>
     </div>
 
     <div class="filters mt-3" id="a-filters">
-      <button class="chip on" data-f="all">الكل</button>
-      <button class="chip" data-f="new">جديد</button>
-      <button class="chip" data-f="answered">تم الرد</button>
-      <button class="chip" data-f="closed">مقفول</button>
+      <button class="chip on" data-f="all" data-ar="الكل">All</button>
+      <button class="chip" data-f="new" data-ar="جديد">New</button>
+      <button class="chip" data-f="answered" data-ar="تم الرد">Answered</button>
+      <button class="chip" data-f="closed" data-ar="مقفول">Closed</button>
     </div>
 
     <div id="a-list" class="grid"></div>
@@ -67,8 +69,8 @@
 
   <section class="wrap section" style="padding-top:12px">
     <div class="card card-flat">
-      <h3 class="card-title">البورتفوليو</h3>
-      <p class="muted">أعمالك بتظهر في صفحة «شغلي». ضيف صورك و PDF في فولدر <code>assets/portfolio</code>، وبعدين ضيف سطر لكل عمل في <code>data/portfolio.json</code> (أو في مجموعة <code>portfolio</code> على Firestore).</p>
+      <h3 class="card-title" data-ar="البورتفوليو">The portfolio</h3>
+      <p class="muted" data-ar="أعمالك بتظهر في صفحة «شغلي». ضيف صورك و PDF في فولدر assets/portfolio، وبعدين ضيف سطر لكل عمل في data/portfolio.json (أو في مجموعة portfolio على Firestore).">Your work shows on the “My work” page. Put your photos and PDFs in the <code>assets/portfolio</code> folder, then add one line per item in <code>data/portfolio.json</code> (or in the <code>portfolio</code> collection on Firestore).</p>
     </div>
   </section>
 </main>
@@ -77,20 +79,24 @@
 <nav id="bottom-nav" class="bottom-nav"></nav>
 
 <script type="module">
-  import { mountChrome, toast, fmtDate, esc, waLink, arNum } from "./assets/js/ui.js";
+  import { toast, fmtDate, esc, waLink, arNum, initChrome } from "./assets/js/ui.js";
   import { store, STATUS } from "./assets/js/store.js";
-  import { CONFIG, isDemo } from "./assets/js/config.js";
-  mountChrome("account");
+  import { CONFIG, isDemo, labelOf } from "./assets/js/config.js";
+  import { initLang, t } from "./assets/js/i18n.js";
+
+  initLang();
+  initChrome("account");
 
   const $ = (id) => document.getElementById(id);
   let all = [], filter = "all";
 
   if (isDemo) $("demo-enter").classList.remove("hidden");
+  $("dash-mark").textContent = t("M", "م");
 
   const enter = async () => {
     const email = CONFIG.adminEmails[0];
     try { await store.signIn(email, "demo-admin"); }
-    catch { await store.signUp(email, "demo-admin", "مستر مصطفى"); }
+    catch { await store.signUp(email, "demo-admin", t("Mr. Mostafa", "مستر مصطفى")); }
     await render();
   };
   $("demo-enter").onclick = enter;
@@ -104,9 +110,9 @@
     if (!okE || !okP) return;
     try {
       await store.signIn(email, pass);
-      if (!store.isAdmin()) { toast("الحساب ده مش حساب مستر"); await store.signOut(); return; }
+      if (!store.isAdmin()) { toast(t("That account is not the teacher's", "الحساب ده مش حساب مستر")); await store.signOut(); return; }
       await render();
-    } catch (err) { toast(err.message || "مش قادر أسجل دخول"); }
+    } catch (err) { toast(err.message || t("Could not sign in", "مش قادر أسجل دخول")); }
   });
 
   $("a-out").onclick = async () => { await store.signOut(); await render(); };
@@ -117,36 +123,36 @@
       <div class="req-item" data-id="${r.id}">
         <div class="req-top">
           <span class="req-name">${esc(r.name)}</span>
-          <span class="pill pill-${s.tone}">${s.label}</span>
+          <span class="pill pill-${s.tone}">${t(s.en, s.ar)}</span>
         </div>
         <div class="req-meta">
-          <span class="tag">${esc(r.year)}</span>
-          <span class="tag">${esc(r.subject)}</span>
-          <span class="tag">${esc(r.board)}</span>
-          <span class="tag">${esc(r.need)}</span>
-          <span class="tag">${esc(r.payment)}</span>
+          <span class="tag">${esc(labelOf(r.year))}</span>
+          <span class="tag">${esc(labelOf(r.subject))}</span>
+          <span class="tag">${esc(labelOf(r.board))}</span>
+          <span class="tag">${esc(labelOf(r.need))}</span>
+          <span class="tag">${esc(labelOf(r.payment))}</span>
         </div>
         ${r.note ? `<div class="req-note">${esc(r.note)}</div>` : ""}
         <div class="req-foot">
-          <a class="btn btn-wa btn-sm" href="${waLink("أهلاً " + r.name + "، وصلني طلبك على الموقع.", r.phone) || '#'}" target="_blank" rel="noopener">واتساب ${esc(r.phone)}</a>
+          <a class="btn btn-wa btn-sm" href="${waLink(t("Hello " + r.name + ", I got your request from the site.", "أهلاً " + r.name + "، وصلني طلبك على الموقع."), r.phone) || '#'}" target="_blank" rel="noopener">${t("WhatsApp", "واتساب")} ${esc(r.phone)}</a>
           <span class="req-code">${esc(r.code || "")} · ${fmtDate(r.createdAt)}</span>
         </div>
         <details class="mt-2">
-          <summary class="btn btn-soft btn-sm" style="display:inline-flex; list-style:none; cursor:pointer">الرد على الطلب</summary>
+          <summary class="btn btn-soft btn-sm" style="display:inline-flex; list-style:none; cursor:pointer">${t("Reply to the request", "الرد على الطلب")}</summary>
           <div class="mt-3">
             <div class="field">
-              <label>حالة الطلب</label>
+              <label>${t("Request status", "حالة الطلب")}</label>
               <select class="a-status">
-                <option value="new" ${r.status === "new" ? "selected" : ""}>جديد</option>
-                <option value="answered" ${r.status === "answered" ? "selected" : ""}>تم الرد</option>
-                <option value="closed" ${r.status === "closed" ? "selected" : ""}>مقفول</option>
+                <option value="new" ${r.status === "new" ? "selected" : ""}>${t("New", "جديد")}</option>
+                <option value="answered" ${r.status === "answered" ? "selected" : ""}>${t("Answered", "تم الرد")}</option>
+                <option value="closed" ${r.status === "closed" ? "selected" : ""}>${t("Closed", "مقفول")}</option>
               </select>
             </div>
             <div class="field">
-              <label>الرد (الطالب بيشوفه في حسابه)</label>
-              <textarea class="a-reply" placeholder="اكتب الرد والمواعيد والسعر…">${esc(r.reply || "")}</textarea>
+              <label>${t("Reply (the student sees it in their account)", "الرد (الطالب بيشوفه في حسابه)")}</label>
+              <textarea class="a-reply" placeholder="${t("Write the reply, the times and the price…", "اكتب الرد والمواعيد والسعر…")}">${esc(r.reply || "")}</textarea>
             </div>
-            <button class="btn btn-primary btn-block a-save" type="button">حفظ الرد</button>
+            <button class="btn btn-primary btn-block a-save" type="button">${t("Save the reply", "حفظ الرد")}</button>
           </div>
         </details>
       </div>`;
@@ -155,12 +161,12 @@
   function paint() {
     const rows = filter === "all" ? all : all.filter(r => r.status === filter);
     $("a-list").innerHTML = rows.length ? rows.map(card).join("")
-      : `<div class="empty-card"><h3>مفيش طلبات هنا</h3><p>أول ما يوصل طلب، هيتحط في اللوحة دي.</p></div>`;
+      : `<div class="empty-card"><h3>${t("No requests here", "مفيش طلبات هنا")}</h3><p>${t("As soon as a request arrives, it lands on this board.", "أول ما يوصل طلب، هيتحط في اللوحة دي.")}</p></div>`;
     const c = { all: all.length, new: all.filter(r => r.status === "new").length, answered: all.filter(r => r.status === "answered").length };
     $("dash-stats").innerHTML = `
-      <span class="chip chip-gold">${arNum(c.new)} جديد</span>
-      <span class="chip chip-brand">${arNum(c.answered)} تم الرد</span>
-      <span class="chip">${arNum(c.all)} إجمالي</span>`;
+      <span class="chip chip-gold">${arNum(c.new)} ${t("new", "جديد")}</span>
+      <span class="chip chip-brand">${arNum(c.answered)} ${t("answered", "تم الرد")}</span>
+      <span class="chip">${arNum(c.all)} ${t("total", "إجمالي")}</span>`;
     const firstNew = $("a-list").querySelector(".pill-new");
     if (firstNew) firstNew.closest(".req-item").querySelector("details").open = true;
   }
@@ -170,13 +176,13 @@
     const box = btn.closest(".req-item");
     const status = box.querySelector(".a-status").value;
     const reply = box.querySelector(".a-reply").value.trim();
-    btn.disabled = true; btn.textContent = "بيحفظ…";
+    btn.disabled = true; btn.textContent = t("Saving…", "بيحفظ…");
     try {
       await store.replyToRequest(box.dataset.id, { status, reply });
-      toast("الرد اتحفظ والطالب هيشوفه");
+      toast(t("Reply saved — the student will see it", "الرد اتحفظ والطالب هيشوفه"));
       await load();
-    } catch (err) { toast(err.message || "مش قادر أحفظ"); }
-    finally { btn.disabled = false; btn.textContent = "حفظ الرد"; }
+    } catch (err) { toast(err.message || t("Could not save", "مش قادر أحفظ")); }
+    finally { btn.disabled = false; btn.textContent = t("Save the reply", "حفظ الرد"); }
   });
 
   $("a-filters").addEventListener("click", (e) => {
@@ -199,6 +205,7 @@
     await load();
   }
   await render();
+  document.addEventListener("langchange", () => { $("dash-mark").textContent = t("M", "م"); if (!store.isAdmin()) return; load(); });
 </script>
 </body>
 </html>

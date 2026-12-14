@@ -2,6 +2,7 @@
    عناصر مشتركة: هيدر، نافيجيشن، فوتر، أيقونات، توست
    ============================================================ */
 import { CONFIG, isDemo } from "./config.js";
+import { t, LANG, isAr, getLang, apply, num, fmtDate as i18nDate, setLang } from "./i18n.js";
 
 export const ICON = {
   home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg>',
@@ -24,11 +25,11 @@ export const ICON = {
 };
 
 export const NAV = [
-  { id: "home", href: "index.html", label: "الرئيسية", icon: "home" },
-  { id: "work", href: "work.html", label: "شغلي", icon: "work" },
-  { id: "request", href: "request.html", label: "اطلب حصة", icon: "form" },
-  { id: "contact", href: "contact.html", label: "تواصل", icon: "chat" },
-  { id: "account", href: "account.html", label: "حسابي", icon: "user" }
+  { id: "home", href: "index.html", en: "Home", ar: "الرئيسية", icon: "home" },
+  { id: "work", href: "work.html", en: "My work", ar: "شغلي", icon: "work" },
+  { id: "request", href: "request.html", en: "Book a lesson", ar: "اطلب حصة", icon: "form" },
+  { id: "contact", href: "contact.html", en: "Contact", ar: "تواصل", icon: "chat" },
+  { id: "account", href: "account.html", en: "My account", ar: "حسابي", icon: "user" }
 ];
 
 export const waReady = () => !!String(CONFIG.contact.whatsapp || "").trim();
@@ -67,7 +68,7 @@ export function setWa(el, text, phone) {
   el.removeAttribute("href");
   el.setAttribute("aria-disabled", "true");
   el.classList.add("is-off");
-  el.textContent = "الرقم هيتأكد قبل النشر";
+  el.textContent = t("Number coming soon", "الرقم هيتأكد قبل النشر");
   return false;
 }
 
@@ -76,14 +77,23 @@ export function mountChrome(active) {
   if (header) {
     header.innerHTML = `
       <div class="wrap header-in">
-        <a class="brand" href="index.html" aria-label="مستر مصطفى — الرياضيات">
-          <span class="brand-mark">م</span>
+        <a class="brand" href="index.html" aria-label="${t("Mr. Mostafa — Maths", "مستر مصطفى — الرياضيات")}">
+          <span class="brand-logo" id="brand-logo">
+            <img src="assets/brand/logo.png" alt="" onerror="this.parentNode.classList.add('is-slot')">
+            <span class="brand-mark">M</span>
+          </span>
           <span class="brand-text">
-            <span class="brand-name">مستر مصطفى</span>
-            <span class="brand-sub">MATH · IGCSE · SEC</span>
+            <span class="brand-name">${t("Mr. Mostafa", "مستر مصطفى")}</span>
+            <span class="brand-sub">MATHS · IGCSE</span>
           </span>
         </a>
-        <a class="btn btn-primary btn-sm header-cta" href="request.html">اطلب حصة</a>
+        <span class="header-tools">
+          <span class="lang-toggle">
+            <button type="button" class="lang-btn ${LANG === "en" ? "on" : ""}" data-lang-btn="en">EN</button>
+            <button type="button" class="lang-btn ${LANG === "ar" ? "on" : ""}" data-lang-btn="ar">ع</button>
+          </span>
+          <a class="btn btn-primary btn-sm header-cta" href="request.html">${t("Book a lesson", "اطلب حصة")}</a>
+        </span>
       </div>`;
   }
 
@@ -92,7 +102,7 @@ export function mountChrome(active) {
     nav.innerHTML = NAV.map(n => `
       <a class="nav-item ${n.id === active ? "on" : ""}" href="${n.href}">
         <span class="nav-ico">${ICON[n.icon]}</span>
-        <span>${n.label}</span>
+        <span>${t(n.en, n.ar)}</span>
       </a>`).join("");
   }
 
@@ -101,23 +111,43 @@ export function mountChrome(active) {
     footer.innerHTML = `
       <div class="wrap footer-in">
         <div class="footer-links">
-          <a href="index.html">الرئيسية</a>
-          <a href="work.html">شغلي</a>
-          <a href="request.html">اطلب حصة</a>
-          <a href="contact.html">تواصل</a>
-          <a href="account.html">حساب الطالب</a>
-          <a href="admin.html">لوحة المستر</a>
+          <a href="index.html">${t("Home", "الرئيسية")}</a>
+          <a href="work.html">${t("My work", "شغلي")}</a>
+          <a href="request.html">${t("Book a lesson", "اطلب حصة")}</a>
+          <a href="contact.html">${t("Contact", "تواصل")}</a>
+          <a href="account.html">${t("Student account", "حساب الطالب")}</a>
+          <a href="admin.html">${t("Teacher panel", "لوحة المستر")}</a>
         </div>
-        <div class="footer-note">© ${new Date().getFullYear()} مستر مصطفى — دروس رياضيات · مدينة نصر ومصر الجديدة وأونلاين.</div>
+        <div class="footer-note">© ${new Date().getFullYear()} ${t("Mr. Mostafa — Maths tuition · Nasr City, Heliopolis and online.", "مستر مصطفى — دروس رياضيات · مدينة نصر ومصر الجديدة وأونلاين.")}</div>
       </div>`;
   }
 
   if (isDemo) {
-    const bar = document.createElement("div");
-    bar.className = "demo-bar";
-    bar.textContent = "وضع معاينة: البيانات اللي هنا تجريبية وبتتخزن على الجهاز ده لوحده — والطلبات اللي بتبعتها من الفورم مش بتوصل لمستر مصطفى لحد ما نوصل الموقع بقاعدة البيانات.";
-    document.body.prepend(bar);
+    let bar = document.querySelector(".demo-bar");
+    if (!bar) { bar = document.createElement("div"); bar.className = "demo-bar"; document.body.prepend(bar); }
+    bar.textContent = t(
+      "Preview: the data here is sample data saved in this browser only, and requests you send from the form do not reach Mr. Mostafa until the site is connected to its database.",
+      "وضع معاينة: البيانات اللي هنا تجريبية وبتتخزن على الجهاز ده لوحده — والطلبات اللي بتبعتها من الفورم مش بتوصل لمستر مصطفى لحد ما نوصل الموقع بقاعدة البيانات."
+    );
   }
+}
+
+/* لما اللغة تتغير: نبني الهيدر والفوتر والنافيجيشن تاني، ونربط أزرار اللغة الجديدة */
+export function initChrome(active) {
+  const bind = () => {
+    document.querySelectorAll("[data-lang-btn]").forEach((b) => {
+      if (b.dataset.bound) return;
+      b.dataset.bound = "1";
+      b.addEventListener("click", (ev) => { ev.preventDefault(); setLang(b.dataset.langBtn); });
+    });
+  };
+  const render = () => {
+    mountChrome(active);
+    document.querySelectorAll("[data-ico]").forEach(el => el.innerHTML = ICON[el.dataset.ico] || "");
+    bind();
+  };
+  render();
+  document.addEventListener("langchange", render);
 }
 
 export function toast(msg) {
@@ -129,12 +159,8 @@ export function toast(msg) {
   el._t = setTimeout(() => el.classList.remove("on"), 2600);
 }
 
-export const arNum = (n) => Number(n).toLocaleString("ar-EG", { useGrouping: false });
+export const arNum = (n) => num(n);
 
-export const fmtDate = (ms) => {
-  if (!ms) return "";
-  const d = new Date(ms);
-  return d.toLocaleDateString("ar-EG", { day: "numeric", month: "long" });
-};
+export const fmtDate = (ms) => i18nDate(ms);
 
 export const esc = (s = "") => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

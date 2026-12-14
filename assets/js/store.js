@@ -2,6 +2,7 @@
    طبقة البيانات — نفس الواجهة في وضع المعاينة وفي Firebase
    ============================================================ */
 import { CONFIG, DEMO_PORTFOLIO } from "./config.js";
+import { t } from "./i18n.js";
 
 const LS = {
   users: "mh_users_v1",
@@ -11,9 +12,9 @@ const LS = {
 };
 
 export const STATUS = {
-  new: { label: "جديد", tone: "new" },
-  answered: { label: "تم الرد", tone: "answered" },
-  closed: { label: "مقفول", tone: "closed" }
+  new: { en: "New", ar: "جديد", tone: "new" },
+  answered: { en: "Answered", ar: "تم الرد", tone: "answered" },
+  closed: { en: "Closed", ar: "مقفول", tone: "closed" }
 };
 
 /* ---------- أدوات ---------- */
@@ -33,24 +34,24 @@ const seed = () => {
   const now = Date.now();
   const day = 86400000;
   const rows = [
-    { name: "سارة أحمد", phone: "01001234567", year: "ثانية ثانوي", subject: "تفاضل وتكامل",
-      board: "ثانوي عام (وزاري)", need: "شرح", payment: "بالحصة",
-      note: "محتاجة نبدأ من الأول في النهايات، وعندي امتحان بعد ٣ أسابيع.",
+    { name: "Sara Ahmed", phone: "01001234567", year: "Secondary 2", subject: "Calculus",
+      board: "Thanaweya Amma (national)", need: "Teaching", payment: "Per session",
+      note: t("I need to start limits from the beginning, and I have an exam in three weeks.", "محتاجة نبدأ من الأول في النهايات، وعندي امتحان بعد ٣ أسابيع."),
       createdAt: now - day * 1.2, status: "new", reply: "", demo: true },
-    { name: "Omar Khaled", phone: "01122334455", year: "IGCSE Year 11", subject: "جبر",
-      board: "Edexcel", need: "حل امتحانات", payment: "بالكورس",
-      note: "Paper 2 June 2024 — عايز نحل ٤ امتحانات قبل mocks في يناير.",
+    { name: "Omar Khaled", phone: "01122334455", year: "IGCSE Year 11", subject: "Algebra",
+      board: "Edexcel", need: "Past papers", payment: "Per course",
+      note: t("Paper 2 June 2024 — I want to work through four papers before the January mocks.", "Paper 2 June 2024 — عايز نحل ٤ امتحانات قبل mocks في يناير."),
       createdAt: now - day * 2.4, status: "new", reply: "", demo: true },
-    { name: "مريم سمير", phone: "01233445566", year: "AS Level", subject: "رياضيات بحتة (Pure)",
-      board: "Cambridge", need: "مراجعة", payment: "بالحصة",
-      note: "مراجعة فصل Integration قبل الامتحان.",
+    { name: "Mariam Samir", phone: "01233445566", year: "AS Level", subject: "Pure Maths",
+      board: "Cambridge", need: "Revision", payment: "Per session",
+      note: t("Revision of Integration before the exam.", "مراجعة فصل Integration قبل الامتحان."),
       createdAt: now - day * 5, status: "answered", demo: true,
-      reply: "أهلاً مريم، مفيش مشكلة. هبدأ معاكي الخميس ٥ ونص أونلاين، والمراجعة على فصلين: Integration و Differentiation. ابعتلي الورق اللي معاكي على الواتساب وأنا أجهز الخطة قبل الحصة." },
-    { name: "يوسف حسن", phone: "01555667788", year: "أولى ثانوي", subject: "جبر",
-      board: "ثانوي عام (وزاري)", need: "تأسيس", payment: "بالحصة",
-      note: "الرياضيات ضعيفة من إعدادي، محتاج تأسيس من الصفر.",
+      reply: t("Hello Mariam. That works: we start Thursday at 5:30 online, and the revision covers two topics — Integration and Differentiation. Send me the papers you have on WhatsApp and I will prepare the plan before the lesson.", "أهلاً مريم، مفيش مشكلة. هبدأ معاكي الخميس ٥ ونص أونلاين، والمراجعة على فصلين: Integration و Differentiation. ابعتلي الورق اللي معاكي على الواتساب وأنا أجهز الخطة قبل الحصة.") },
+    { name: "Youssef Hassan", phone: "01555667788", year: "Secondary 1", subject: "Algebra",
+      board: "Thanaweya Amma (national)", need: "Foundations", payment: "Per session",
+      note: t("My maths has been weak since prep school; I need to build it up from zero.", "الرياضيات ضعيفة من إعدادي، محتاج تأسيس من الصفر."),
       createdAt: now - day * 9, status: "answered", demo: true,
-      reply: "تمام يا يوسف. التأسيـس معايا ٦ حصص: أول ٣ في الأساسيات (كسور، أسس، معادلات) وبعدها ندخل على منهج أولى ثانوي. لو تحب نبدأ بحصة تجريبية مجانية السبت ٤ العصر قولي." }
+      reply: t("Sure, Youssef. Foundations with me is six lessons: the first three on the basics (fractions, indices, equations) and then we go into the Secondary 1 syllabus. If you like, we can start with a free trial lesson on Saturday at 4 pm.", "تمام يا يوسف. التأسيـس معايا ٦ حصص: أول ٣ في الأساسيات (كسور، أسس، معادلات) وبعدها ندخل على منهج أولى ثانوي. لو تحب نبدأ بحصة تجريبية مجانية السبت ٤ العصر قولي.") }
   ];
   write(LS.requests, rows.map(r => ({ id: uid(), code: code(), uid: null, email: null, ...r })));
   write(LS.seeded, true);
@@ -64,7 +65,7 @@ const demo = {
 
   async signUp(email, password, name) {
     const users = read(LS.users, []);
-    if (users.some(u => u.email === email.toLowerCase())) throw new Error("الإيميل ده متسجل قبل كده — جرّب تسجيل الدخول.");
+    if (users.some(u => u.email === email.toLowerCase())) throw new Error(t("That email is already registered — try signing in.", "الإيميل ده متسجل قبل كده — جرّب تسجيل الدخول."));
     const user = { uid: uid(), email: email.toLowerCase(), name: name || "", pass: await hash(password), createdAt: Date.now() };
     users.push(user); write(LS.users, users);
     write(LS.session, user.uid);
@@ -75,7 +76,7 @@ const demo = {
     const users = read(LS.users, []);
     const p = await hash(password);
     const user = users.find(u => u.email === email.toLowerCase() && u.pass === p);
-    if (!user) throw new Error("الإيميل أو كلمة السر غلط.");
+    if (!user) throw new Error(t("Wrong email or password.", "الإيميل أو كلمة السر غلط."));
     write(LS.session, user.uid);
     return { uid: user.uid, email: user.email, name: user.name };
   },
@@ -112,14 +113,14 @@ const demo = {
   },
 
   async listAllRequests() {
-    if (!this.isAdmin()) throw new Error("الصفحة دي للمستر بس.");
+    if (!this.isAdmin()) throw new Error(t("This page is for the teacher only.", "الصفحة دي للمستر بس."));
     return read(LS.requests, []).sort((a, b) => b.createdAt - a.createdAt);
   },
 
   async replyToRequest(id, { status, reply }) {
     const rows = read(LS.requests, []);
     const i = rows.findIndex(r => r.id === id);
-    if (i < 0) throw new Error("الطلب مش موجود.");
+    if (i < 0) throw new Error(t("That request was not found.", "الطلب مش موجود."));
     rows[i] = { ...rows[i], status: status || rows[i].status, reply: reply ?? rows[i].reply, repliedAt: Date.now() };
     write(LS.requests, rows);
     return rows[i];
@@ -189,14 +190,14 @@ const fb = (() => {
     },
     async listAllRequests() {
       await ready;
-      if (!this.isAdmin()) throw new Error("الصفحة دي للمستر بس.");
+      if (!this.isAdmin()) throw new Error(t("This page is for the teacher only.", "الصفحة دي للمستر بس."));
       const q = f.query(f.collection(db, "requests"), f.orderBy("createdAt", "desc"));
       const snap = await f.getDocs(q);
       return snap.docs.map(d => ({ id: d.id, ...d.data(), createdAt: d.data().createdAt?.toMillis?.() || Date.now() }));
     },
     async replyToRequest(id, { status, reply }) {
       await ready;
-      if (!this.isAdmin()) throw new Error("الصفحة دي للمستر بس.");
+      if (!this.isAdmin()) throw new Error(t("This page is for the teacher only.", "الصفحة دي للمستر بس."));
       const ref = f.doc(db, "requests", id);
       await f.updateDoc(ref, { status, reply: reply ?? "", repliedAt: f.serverTimestamp() });
       return { id, status, reply };

@@ -69,10 +69,29 @@ button{font-family:inherit}
   color:#fff; display:grid; place-items:center; font-weight:900; font-size:19px;
   box-shadow:0 6px 14px rgba(11,74,143,.25);
 }
-.brand-text{min-width:0}
+.brand-text{min-width:0; overflow:hidden}
+.brand-name{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.brand-sub{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .brand-name{font-weight:900; font-size:15.5px; line-height:1.25}
 .brand-sub{font-size:11px; color:var(--muted); font-weight:700; letter-spacing:.3px}
-.header-cta{margin-inline-start:auto}
+.header-tools{margin-inline-start:auto; display:flex; align-items:center; gap:8px}
+.header-cta{margin-inline-start:0; white-space:nowrap; padding:8px 13px; font-size:13.5px}
+@media (max-width:400px){ .header-cta{font-size:13px; padding:8px 11px} .lang-btn{padding:4px 7px} }
+.lang-toggle{display:flex; align-items:center; background:#fff; border:1px solid var(--line); border-radius:999px; padding:2px; box-shadow:var(--shadow-sm)}
+.lang-btn{border:0; background:transparent; color:var(--muted); font-weight:800; font-size:12px; padding:4px 9px; border-radius:999px; cursor:pointer; line-height:1.4}
+.lang-btn.on{background:var(--brand); color:#fff}
+.brand-logo{width:38px; height:38px; border-radius:12px; overflow:hidden; flex:0 0 auto; display:grid; place-items:center; background:linear-gradient(150deg,var(--brand-2),var(--brand) 70%); box-shadow:0 6px 14px rgba(11,74,143,.22)}
+.brand-logo img{width:100%; height:100%; object-fit:cover; display:none}
+.brand-logo:not(.is-slot) img{display:block}
+.brand-logo:not(.is-slot) .brand-mark{display:none}
+.brand-logo .brand-mark{width:100%; height:100%; box-shadow:none; border-radius:0; display:grid; place-items:center}
+/* الإنجليزي: خط لاتيني أنضف، وCairo احتياطي للعربي جواه */
+html[lang="en"] body{font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Cairo",sans-serif}
+.hero h1 span{display:block}
+.hero h1 span:first-child{color:var(--ink)}
+.hero h1 span.hl{color:var(--brand-2)}
+html[lang="en"] .hero h1{font-size:33px; line-height:1.18}
+html[lang="en"] .brand-name{font-size:16px}
 
 /* ---------- أزرار ---------- */
 .btn{

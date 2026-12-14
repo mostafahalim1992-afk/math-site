@@ -9,6 +9,9 @@ export const CONFIG = {
   */
   mode: "demo",
 
+  /* اللغة: "en" = إنجليزي (الافتراضي، لأن طلبة IGCSE بيدرسوا بالإنجليزي)، "ar" = عربي */
+  lang: { default: "en" },
+
   /* بيانات Firebase — تتحط هنا بعد إنشاء المشروع (Project settings > Your apps > Web app) */
   firebase: {
     apiKey: "PUT_API_KEY_HERE",
@@ -41,16 +44,20 @@ export const CONFIG = {
     youtube: ""
   },
 
-  /* الأماكن */
+  /* الأماكن — إنجليزي وعربي */
   places: {
-    inPerson: ["مدينة نصر", "مصر الجديدة (هليوبوليس)"],
-    online: "أونلاين في كل مصر"
+    inPersonEn: ["Nasr City", "Heliopolis (مصر الجديدة)"],
+    inPersonAr: ["مدينة نصر", "مصر الجديدة (هليوبوليس)"],
+    onlineEn: "Anywhere in Egypt",
+    onlineAr: "أونلاين في كل مصر"
   },
 
   /* الحصة التجريبية المجانية */
   trial: {
-    days: "السبت والاتنين والأربع (٤ – ٥ مساءً)",
-    note: "جروب مجاني للتجربة — تبعت رسالة واتساب وتاخد اللينك."
+    daysEn: "Saturday, Monday and Wednesday — 4 to 5 pm",
+    daysAr: "السبت والاتنين والأربع — ٤ لـ ٥ مساءً",
+    noteEn: "A free group session — message me on WhatsApp and I will send the link.",
+    noteAr: "جروب مجاني للتجربة — تبعت رسالة واتساب وتاخد اللينك."
   }
 };
 
@@ -60,17 +67,53 @@ export const CONFIG = {
    file: لينك الصورة أو الـ PDF (مثال: "assets/portfolio/paper1.pdf") */
 export const DEMO_PORTFOLIO = [];
 
-export const NEEDS = ["شرح", "مراجعة", "حل امتحانات", "تأسيس"];
-export const BOARDS = ["Edexcel", "Cambridge", "ثانوي عام (وزاري)", "أخرى"];
+/* خيارات الفورم — [إنجليزي (القيمة المحفوظة), عربي] */
+export const NEEDS = [
+  ["Teaching", "شرح"],
+  ["Revision", "مراجعة"],
+  ["Past papers", "حل امتحانات"],
+  ["Foundations", "تأسيس"]
+];
+export const BOARDS = [
+  ["Edexcel", "Edexcel"],
+  ["Cambridge", "Cambridge"],
+  ["Thanaweya Amma (national)", "ثانوي عام (وزاري)"],
+  ["Other", "أخرى"]
+];
 export const YEARS = [
-  "أولى ثانوي", "ثانية ثانوي", "ثالثة ثانوي (ثانوية عامة)",
-  "IGCSE Year 9", "IGCSE Year 10", "IGCSE Year 11", "AS Level", "A2 Level",
-  "أعدادي", "أخرى"
+  ["Secondary 1", "أولى ثانوي"],
+  ["Secondary 2", "ثانية ثانوي"],
+  ["Secondary 3 (Thanaweya Amma)", "ثالثة ثانوي (ثانوية عامة)"],
+  ["IGCSE Year 9", "IGCSE سنة 9"],
+  ["IGCSE Year 10", "IGCSE سنة 10"],
+  ["IGCSE Year 11", "IGCSE سنة 11"],
+  ["AS Level", "AS Level"],
+  ["A2 Level", "A2 Level"],
+  ["Prep 3", "ثالثة إعدادي"],
+  ["Other", "أخرى"]
 ];
 export const SUBJECTS = [
-  "جبر", "هندسة", "تفاضل وتكامل", "ميكانيكا", "إحصاء",
-  "رياضيات بحتة (Pure)", "رياضيات تطبيقية", "منهج كامل"
+  ["Algebra", "جبر"],
+  ["Geometry", "هندسة"],
+  ["Calculus", "تفاضل وتكامل"],
+  ["Mechanics", "ميكانيكا"],
+  ["Statistics", "إحصاء"],
+  ["Pure Maths", "رياضيات بحتة (Pure)"],
+  ["Applied Maths", "رياضيات تطبيقية"],
+  ["Full syllabus", "منهج كامل"]
 ];
-export const PAYMENT = ["بالكورس", "بالحصة"];
+export const PAYMENT = [
+  ["Per course", "بالكورس"],
+  ["Per session", "بالحصة"]
+];
+
+/* تحويل القيمة المحفوظة (إنجليزي) لعرض مترجم */
+export const labelOf = (v) => {
+  const all = [...NEEDS, ...BOARDS, ...YEARS, ...SUBJECTS, ...PAYMENT];
+  const hit = all.find((p) => p[0] === v);
+  if (!hit) return v;
+  const ar = document.documentElement.lang === "ar";
+  return ar ? hit[1] : hit[0];
+};
 
 export const isDemo = CONFIG.mode !== "firebase";

@@ -1,11 +1,15 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>اطلب حصة | مستر مصطفى — رياضيات IGCSE وثانوي</title>
-<meta name="description" content="ابعت طلب حصة رياضيات: السنة الدراسية، الفرع، المجلس (Edexcel / Cambridge)، والمطلوب — شرح، مراجعة، حل امتحانات أو تأسيس.">
+<script>
+  try { var l = localStorage.getItem("mh_lang_v1"); if (l !== "ar") l = "en"; document.documentElement.lang = l; document.documentElement.dir = (l === "ar" ? "rtl" : "ltr"); } catch (e) {}
+</script>
+<title>Book a lesson | Mr. Mostafa — IGCSE and secondary maths</title>
+<meta name="description" content="Send a maths lesson request: your year, the maths subject, your board (Edexcel / Cambridge), and what you need — teaching, revision, past papers or foundations.">
 <meta name="theme-color" content="#0B4A8F">
+<link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -16,80 +20,80 @@
 
 <main>
   <section class="wrap hero">
-    <p class="eyebrow">اطلب حصة</p>
-    <h1>قوللي محتاج إيه بالظبط</h1>
-    <p class="lead">املا البيانات في دقيقة، وأنا أرد عليك على الواتساب — عادةً خلال ٢٤ ساعة.</p>
+    <p class="eyebrow" data-ar="اطلب حصة">Book a lesson</p>
+    <h1 data-ar="قوللي محتاج إيه بالظبط">Tell me exactly what you need</h1>
+    <p class="lead" data-ar="املا البيانات في دقيقة، وأنا أرد عليك على الواتساب — عادةً خلال ٢٤ ساعة.">Fill this in in a minute and I will reply on WhatsApp — usually within 24 hours.</p>
   </section>
 
   <section class="wrap" style="padding-bottom:8px">
     <form class="form-card" id="req-form" novalidate>
       <div class="field">
-        <label for="f-name">الاسم <span class="req">*</span></label>
-        <input id="f-name" name="name" type="text" autocomplete="name" placeholder="اسمك أو اسم ابنك/بنتك">
-        <div class="err-msg">اكتب الاسم.</div>
+        <label for="f-name"><span data-ar="الاسم">Name</span> <span class="req">*</span></label>
+        <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Your name, or your son's or daughter's" data-ar-ph="اسمك أو اسم ابنك/بنتك">
+        <div class="err-msg" data-ar="اكتب الاسم.">Please write the name.</div>
       </div>
 
       <div class="field">
-        <label for="f-phone">رقم الواتساب <span class="req">*</span></label>
+        <label for="f-phone"><span data-ar="رقم الواتساب">WhatsApp number</span> <span class="req">*</span></label>
         <input id="f-phone" name="phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx">
-        <div class="hint">عليه هبعتلك الرد والمواعيد.</div>
-        <div class="err-msg">اكتب رقم مصري صحيح (١١ رقم يبدأ بـ 01).</div>
+        <div class="hint" data-ar="عليه هبعتلك الرد والمواعيد.">I will send the reply and the times to this number.</div>
+        <div class="err-msg" data-ar="اكتب رقم مصري صحيح (١١ رقم يبدأ بـ 01).">Please write a valid Egyptian number (11 digits, starting 01).</div>
       </div>
 
       <div class="field">
-        <label for="f-year">السنة الدراسية / الصف <span class="req">*</span></label>
-        <select id="f-year" name="year"><option value="">اختار…</option></select>
-        <div class="err-msg">اختار السنة الدراسية.</div>
+        <label for="f-year"><span data-ar="السنة الدراسية / الصف">School year</span> <span class="req">*</span></label>
+        <select id="f-year" name="year"></select>
+        <div class="err-msg" data-ar="اختار السنة الدراسية.">Please choose the school year.</div>
       </div>
 
       <div class="field">
-        <label for="f-subject">فرع الرياضيات <span class="req">*</span></label>
-        <select id="f-subject" name="subject"><option value="">اختار…</option></select>
-        <div class="err-msg">اختار الفرع.</div>
+        <label for="f-subject"><span data-ar="فرع الرياضيات">Maths subject</span> <span class="req">*</span></label>
+        <select id="f-subject" name="subject"></select>
+        <div class="err-msg" data-ar="اختار الفرع.">Please choose the subject.</div>
       </div>
 
       <div class="field">
-        <label for="f-board">المجلس / النظام <span class="req">*</span></label>
-        <select id="f-board" name="board"><option value="">اختار…</option></select>
-        <div class="err-msg">اختار المجلس.</div>
+        <label for="f-board"><span data-ar="المجلس / النظام">Board</span> <span class="req">*</span></label>
+        <select id="f-board" name="board"></select>
+        <div class="err-msg" data-ar="اختار المجلس.">Please choose the board.</div>
       </div>
 
       <div class="field">
-        <label>محتاج إيه؟ <span class="req">*</span></label>
+        <label><span data-ar="محتاج إيه؟">What do you need?</span> <span class="req">*</span></label>
         <div class="seg" id="seg-need"></div>
-        <div class="err-msg">اختار نوع الحصة.</div>
+        <div class="err-msg" data-ar="اختار نوع الحصة.">Please choose the kind of lesson.</div>
       </div>
 
       <div class="field">
-        <label>طريقة الدفع المفضلة <span class="req">*</span></label>
+        <label><span data-ar="طريقة الدفع المفضلة">Payment preference</span> <span class="req">*</span></label>
         <div class="seg" id="seg-pay"></div>
-        <div class="err-msg">اختار طريقة الدفع.</div>
+        <div class="err-msg" data-ar="اختار طريقة الدفع.">Please choose how you would like to pay.</div>
       </div>
 
       <div class="field">
-        <label for="f-note">ملاحظات <span class="muted">(اختياري)</span></label>
-        <textarea id="f-note" name="note" placeholder="مثال: عندي امتحان بعد ٣ أسابيع، أو محتاج نبدأ من الأساسيات…"></textarea>
+        <label for="f-note"><span data-ar="ملاحظات">Notes</span> <span class="muted" data-ar="(اختياري)">(optional)</span></label>
+        <textarea id="f-note" name="note" placeholder="For example: I have an exam in three weeks, or I need to start from the basics…" data-ar-ph="مثال: عندي امتحان بعد ٣ أسابيع، أو محتاج نبدأ من الأساسيات…"></textarea>
       </div>
 
-      <button class="btn btn-primary btn-block" type="submit" id="submit-btn">ابعت الطلب</button>
-      <p class="muted center mt-2">بياناتك بتستخدم للرد على طلبك بس.</p>
+      <button class="btn btn-primary btn-block" type="submit" id="submit-btn" data-ar="ابعت الطلب">Send the request</button>
+      <p class="muted center mt-2" data-ar="بياناتك بتستخدم للرد على طلبك بس.">Your details are used only to answer your request.</p>
     </form>
 
     <div class="success-card hidden" id="success">
       <div class="success-ico" id="ok-ico"></div>
-      <h2 style="font-size:19px">وصلني طلبك</h2>
-      <p class="muted mt-2">رقم الطلب: <span class="req-code" id="req-code"></span></p>
-      <p class="lead mt-2">هرد عليك على الواتساب خلال ٢٤ ساعة. لو مستعجل، ابعتلي رسالة على نفس الرقم.</p>
-      <a class="btn btn-wa btn-block mt-3" id="wa-send" href="#">ابعتها كمان على واتساب</a>
-      <a class="btn btn-ghost btn-block mt-2" href="account.html">افتح حسابك تتابع الرد</a>
-      <button class="btn btn-soft btn-block mt-2" id="again" type="button">طلب تاني</button>
+      <h2 style="font-size:19px" data-ar="وصلني طلبك">Your request reached me</h2>
+      <p class="muted mt-2"><span data-ar="رقم الطلب:">Request number:</span> <span class="req-code" id="req-code"></span></p>
+      <p class="lead mt-2" data-ar="هرد عليك على الواتساب خلال ٢٤ ساعة. لو مستعجل، ابعتلي رسالة على نفس الرقم.">I will reply on WhatsApp within 24 hours. If it is urgent, message me on the same number.</p>
+      <a class="btn btn-wa btn-block mt-3" id="wa-send" href="#" data-ar="ابعتها كمان على واتساب">Send it on WhatsApp too</a>
+      <a class="btn btn-ghost btn-block mt-2" href="account.html" data-ar="افتح حسابك تتابع الرد">Open your account to follow the reply</a>
+      <button class="btn btn-soft btn-block mt-2" id="again" type="button" data-ar="طلب تاني">Send another request</button>
     </div>
   </section>
 
   <section class="wrap section" style="padding-top:0">
     <div class="card card-flat">
-      <h3 class="card-title">مش عارف تختار؟</h3>
-      <p class="muted">سيب الملاحظات فاضية وابعت — أنا هحدد معاك الخطة بعد ما أشوف مستواك في أول حصة.</p>
+      <h3 class="card-title" data-ar="مش عارف تختار؟">Not sure what to choose?</h3>
+      <p class="muted" data-ar="سيب الملاحظات فاضية وابعت — أنا هحدد معاك الخطة بعد ما أشوف مستواك في أول حصة.">Leave the notes empty and send it — we will settle the plan together once I have seen your level in the first lesson.</p>
     </div>
   </section>
 </main>
@@ -98,27 +102,45 @@
 <nav id="bottom-nav" class="bottom-nav"></nav>
 
 <script type="module">
-  import { mountChrome, ICON, setWa, toast } from "./assets/js/ui.js";
+  import { ICON, setWa, toast, initChrome } from "./assets/js/ui.js";
   import { store } from "./assets/js/store.js";
   import { YEARS, SUBJECTS, BOARDS, NEEDS, PAYMENT } from "./assets/js/config.js";
-  mountChrome("request");
+  import { initLang, t } from "./assets/js/i18n.js";
+
+  initLang();
+  initChrome("request");
   document.getElementById("ok-ico").innerHTML = ICON.check;
 
-  const fill = (id, arr) => {
-    const el = document.getElementById(id);
-    el.insertAdjacentHTML("beforeend", arr.map(v => `<option value="${v}">${v}</option>`).join(""));
-  };
-  fill("f-year", YEARS); fill("f-subject", SUBJECTS); fill("f-board", BOARDS);
+  const pickLabel = (pair) => t(pair[0], pair[1]);
 
-  const seg = (id, name, arr) => {
-    document.getElementById(id).innerHTML = arr.map((v, i) => `
-      <div>
-        <input type="radio" id="${id}-${i}" name="${name}" value="${v}">
-        <label for="${id}-${i}">${v}</label>
-      </div>`).join("");
-  };
-  seg("seg-need", "need", NEEDS);
-  seg("seg-pay", "payment", PAYMENT);
+  function buildOptions() {
+    const opts = (arr) => `<option value="">${t("Choose…", "اختار…")}</option>` +
+      arr.map((p) => `<option value="${p[0]}">${pickLabel(p)}</option>`).join("");
+    ["f-year", "f-subject", "f-board"].forEach((id) => { document.getElementById(id).innerHTML = ""; });
+    document.getElementById("f-year").innerHTML = opts(YEARS);
+    document.getElementById("f-subject").innerHTML = opts(SUBJECTS);
+    document.getElementById("f-board").innerHTML = opts(BOARDS);
+
+    const seg = (id, name, arr) => {
+      document.getElementById(id).innerHTML = arr.map((p, i) => `
+        <div>
+          <input type="radio" id="${id}-${i}" name="${name}" value="${p[0]}">
+          <label for="${id}-${i}">${pickLabel(p)}</label>
+        </div>`).join("");
+    };
+    seg("seg-need", "need", NEEDS);
+    seg("seg-pay", "payment", PAYMENT);
+  }
+  buildOptions();
+  document.addEventListener("langchange", () => {
+    const keep = { year: form.year.value, subject: form.subject.value, board: form.board.value, need: form.querySelector("input[name=need]:checked")?.value, payment: form.querySelector("input[name=payment]:checked")?.value };
+    buildOptions();
+    if (keep.year) form.year.value = keep.year;
+    if (keep.subject) form.subject.value = keep.subject;
+    if (keep.board) form.board.value = keep.board;
+    if (keep.need) { const el = form.querySelector(`input[name=need][value="${keep.need}"]`); if (el) el.checked = true; }
+    if (keep.payment) { const el = form.querySelector(`input[name=payment][value="${keep.payment}"]`); if (el) el.checked = true; }
+  });
 
   const form = document.getElementById("req-form");
   const markErr = (field, on) => field.classList.toggle("err", on);
@@ -145,23 +167,26 @@
     set(!!data.board, form.board);
     set(!!data.need, document.getElementById("seg-need"));
     set(!!data.payment, document.getElementById("seg-pay"));
-    if (bad) { toast("فيه بيانات ناقصة — شوف الحقول المعلّمة"); return; }
+    if (bad) { toast(t("Some details are missing — check the marked fields", "فيه بيانات ناقصة — شوف الحقول المعلّمة")); return; }
 
     const btn = document.getElementById("submit-btn");
-    btn.disabled = true; btn.textContent = "بيبعت…";
+    btn.disabled = true; btn.textContent = t("Sending…", "بيبعت…");
     try {
       const row = await store.createRequest(data);
       document.getElementById("req-code").textContent = row.code || "—";
       setWa(document.getElementById("wa-send"), (
-        `طلب حصة من الموقع\nالاسم: ${data.name}\nالسنة: ${data.year}\nالفرع: ${data.subject}\nالمجلس: ${data.board}\nمحتاج: ${data.need}\nالدفع: ${data.payment}${data.note ? "\nملاحظات: " + data.note : ""}\nرقم الطلب: ${row.code || ""}`
+        t(
+          `Lesson request from the site\nName: ${data.name}\nYear: ${data.year}\nSubject: ${data.subject}\nBoard: ${data.board}\nNeeds: ${data.need}\nPayment: ${data.payment}${data.note ? "\nNotes: " + data.note : ""}\nRequest number: ${row.code || ""}`,
+          `طلب حصة من الموقع\nالاسم: ${data.name}\nالسنة: ${data.year}\nالفرع: ${data.subject}\nالمجلس: ${data.board}\nمحتاج: ${data.need}\nالدفع: ${data.payment}${data.note ? "\nملاحظات: " + data.note : ""}\nرقم الطلب: ${row.code || ""}`
+        )
       ));
       form.classList.add("hidden");
       document.getElementById("success").classList.remove("hidden");
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
-      toast(err.message || "حصلت مشكلة — جرّب تاني");
+      toast(err.message || t("Something went wrong — please try again", "حصلت مشكلة — جرّب تاني"));
     } finally {
-      btn.disabled = false; btn.textContent = "ابعت الطلب";
+      btn.disabled = false; btn.textContent = t("Send the request", "ابعت الطلب");
     }
   });
 
