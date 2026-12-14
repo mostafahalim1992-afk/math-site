@@ -211,4 +211,7 @@ const fb = (() => {
 
 export const store = CONFIG.mode === "firebase" ? fb : demo;
 export const isDemo = CONFIG.mode !== "firebase";
+
+/* وضع المعاينة: نزرع الطلبات التجريبية أول مرة الصفحة تفتح على الجهاز ده */
+if (isDemo) { try { seed(); } catch (e) { /* التخزين مقفول؟ نكمل من غير بيانات تجريبية */ } }
 export const requestCode = code;
