@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null && (
+        request.auth.token.email == 'mostafahalim1992@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // طلبات الحصص
+    match /requests/{id} {
+      // أي حد يقدر يبعت طلب (حتى من غير حساب)، بشرط الحقول الأساسية
+      allow create: if request.resource.data.name is string
+        && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 80
+        && request.resource.data.phone is string && request.resource.data.phone.size() <= 20
+        && request.resource.data.year is string && request.resource.data.subject is string
+        && request.resource.data.board is string && request.resource.data.need is string
+        && request.resource.data.payment is string
+        && request.resource.data.status == 'new'
+        && request.resource.data.reply == ''
+        && (request.resource.data.uid == null
+            || (request.auth != null && request.resource.data.uid == request.auth.uid));
+      // الطالب يشوف طلباته بس، والمستر يشوف الكل
+      allow read: if isAdmin() || (request.auth != null && resource.data.uid == request.auth.uid);
+      // الرد والتعديل للمستر بس
+      allow update, delete: if isAdmin();
+    }
+
+    // بيانات الطالب (اسم وإيميل)
+    match /students/{uid} {
+      allow read: if isAdmin() || (request.auth != null && request.auth.uid == uid);
+      allow write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // أعمال البورتفوليو: الكل يقرا، المستر بس يكتب
+    match /portfolio/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // قائمة الأدمن (اختياري لو عايز أكتر من إيميل)
+    match /admins/{uid} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+  }
+}

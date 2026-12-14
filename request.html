@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اطلب حصة | مستر مصطفى — رياضيات IGCSE وثانوي</title>
+<meta name="description" content="ابعت طلب حصة رياضيات: السنة الدراسية، الفرع، المجلس (Edexcel / Cambridge)، والمطلوب — شرح، مراجعة، حل امتحانات أو تأسيس.">
+<meta name="theme-color" content="#0B4A8F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="request">
+<div id="site-header" class="site-header"></div>
+
+<main>
+  <section class="wrap hero">
+    <p class="eyebrow">اطلب حصة</p>
+    <h1>قوللي محتاج إيه بالظبط</h1>
+    <p class="lead">املا البيانات في دقيقة، وأنا أرد عليك على الواتساب — عادةً خلال ٢٤ ساعة.</p>
+  </section>
+
+  <section class="wrap" style="padding-bottom:8px">
+    <form class="form-card" id="req-form" novalidate>
+      <div class="field">
+        <label for="f-name">الاسم <span class="req">*</span></label>
+        <input id="f-name" name="name" type="text" autocomplete="name" placeholder="اسمك أو اسم ابنك/بنتك">
+        <div class="err-msg">اكتب الاسم.</div>
+      </div>
+
+      <div class="field">
+        <label for="f-phone">رقم الواتساب <span class="req">*</span></label>
+        <input id="f-phone" name="phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx">
+        <div class="hint">عليه هبعتلك الرد والمواعيد.</div>
+        <div class="err-msg">اكتب رقم مصري صحيح (١١ رقم يبدأ بـ 01).</div>
+      </div>
+
+      <div class="field">
+        <label for="f-year">السنة الدراسية / الصف <span class="req">*</span></label>
+        <select id="f-year" name="year"><option value="">اختار…</option></select>
+        <div class="err-msg">اختار السنة الدراسية.</div>
+      </div>
+
+      <div class="field">
+        <label for="f-subject">فرع الرياضيات <span class="req">*</span></label>
+        <select id="f-subject" name="subject"><option value="">اختار…</option></select>
+        <div class="err-msg">اختار الفرع.</div>
+      </div>
+
+      <div class="field">
+        <label for="f-board">المجلس / النظام <span class="req">*</span></label>
+        <select id="f-board" name="board"><option value="">اختار…</option></select>
+        <div class="err-msg">اختار المجلس.</div>
+      </div>
+
+      <div class="field">
+        <label>محتاج إيه؟ <span class="req">*</span></label>
+        <div class="seg" id="seg-need"></div>
+        <div class="err-msg">اختار نوع الحصة.</div>
+      </div>
+
+      <div class="field">
+        <label>طريقة الدفع المفضلة <span class="req">*</span></label>
+        <div class="seg" id="seg-pay"></div>
+        <div class="err-msg">اختار طريقة الدفع.</div>
+      </div>
+
+      <div class="field">
+        <label for="f-note">ملاحظات <span class="muted">(اختياري)</span></label>
+        <textarea id="f-note" name="note" placeholder="مثال: عندي امتحان بعد ٣ أسابيع، أو محتاج نبدأ من الأساسيات…"></textarea>
+      </div>
+
+      <button class="btn btn-primary btn-block" type="submit" id="submit-btn">ابعت الطلب</button>
+      <p class="muted center mt-2">بياناتك بتستخدم للرد على طلبك بس.</p>
+    </form>
+
+    <div class="success-card hidden" id="success">
+      <div class="success-ico" id="ok-ico"></div>
+      <h2 style="font-size:19px">وصلني طلبك</h2>
+      <p class="muted mt-2">رقم الطلب: <span class="req-code" id="req-code"></span></p>
+      <p class="lead mt-2">هرد عليك على الواتساب خلال ٢٤ ساعة. لو مستعجل، ابعتلي رسالة على نفس الرقم.</p>
+      <a class="btn btn-wa btn-block mt-3" id="wa-send" href="#">ابعتها كمان على واتساب</a>
+      <a class="btn btn-ghost btn-block mt-2" href="account.html">افتح حسابك تتابع الرد</a>
+      <button class="btn btn-soft btn-block mt-2" id="again" type="button">طلب تاني</button>
+    </div>
+  </section>
+
+  <section class="wrap section" style="padding-top:0">
+    <div class="card card-flat">
+      <h3 class="card-title">مش عارف تختار؟</h3>
+      <p class="muted">سيب الملاحظات فاضية وابعت — أنا هحدد معاك الخطة بعد ما أشوف مستواك في أول حصة.</p>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer" class="site-footer"></div>
+<nav id="bottom-nav" class="bottom-nav"></nav>
+
+<script type="module">
+  import { mountChrome, ICON, setWa, toast } from "./assets/js/ui.js";
+  import { store } from "./assets/js/store.js";
+  import { YEARS, SUBJECTS, BOARDS, NEEDS, PAYMENT } from "./assets/js/config.js";
+  mountChrome("request");
+  document.getElementById("ok-ico").innerHTML = ICON.check;
+
+  const fill = (id, arr) => {
+    const el = document.getElementById(id);
+    el.insertAdjacentHTML("beforeend", arr.map(v => `<option value="${v}">${v}</option>`).join(""));
+  };
+  fill("f-year", YEARS); fill("f-subject", SUBJECTS); fill("f-board", BOARDS);
+
+  const seg = (id, name, arr) => {
+    document.getElementById(id).innerHTML = arr.map((v, i) => `
+      <div>
+        <input type="radio" id="${id}-${i}" name="${name}" value="${v}">
+        <label for="${id}-${i}">${v}</label>
+      </div>`).join("");
+  };
+  seg("seg-need", "need", NEEDS);
+  seg("seg-pay", "payment", PAYMENT);
+
+  const form = document.getElementById("req-form");
+  const markErr = (field, on) => field.classList.toggle("err", on);
+  const fieldOf = (el) => el.closest(".field");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const data = {
+      name: form.name.value.trim(),
+      phone: form.phone.value.replace(/[^\d+]/g, ""),
+      year: form.year.value,
+      subject: form.subject.value,
+      board: form.board.value,
+      need: form.querySelector("input[name=need]:checked")?.value || "",
+      payment: form.querySelector("input[name=payment]:checked")?.value || "",
+      note: form.note.value.trim()
+    };
+    let bad = false;
+    const set = (cond, el) => { markErr(fieldOf(el), !cond); if (!cond) bad = true; };
+    set(data.name.length >= 2, form.name);
+    set(/^(01\d{9}|\+201\d{9})$/.test(data.phone), form.phone);
+    set(!!data.year, form.year);
+    set(!!data.subject, form.subject);
+    set(!!data.board, form.board);
+    set(!!data.need, document.getElementById("seg-need"));
+    set(!!data.payment, document.getElementById("seg-pay"));
+    if (bad) { toast("فيه بيانات ناقصة — شوف الحقول المعلّمة"); return; }
+
+    const btn = document.getElementById("submit-btn");
+    btn.disabled = true; btn.textContent = "بيبعت…";
+    try {
+      const row = await store.createRequest(data);
+      document.getElementById("req-code").textContent = row.code || "—";
+      setWa(document.getElementById("wa-send"), (
+        `طلب حصة من الموقع\nالاسم: ${data.name}\nالسنة: ${data.year}\nالفرع: ${data.subject}\nالمجلس: ${data.board}\nمحتاج: ${data.need}\nالدفع: ${data.payment}${data.note ? "\nملاحظات: " + data.note : ""}\nرقم الطلب: ${row.code || ""}`
+      ));
+      form.classList.add("hidden");
+      document.getElementById("success").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (err) {
+      toast(err.message || "حصلت مشكلة — جرّب تاني");
+    } finally {
+      btn.disabled = false; btn.textContent = "ابعت الطلب";
+    }
+  });
+
+  document.getElementById("again").addEventListener("click", () => {
+    form.reset();
+    form.classList.remove("hidden");
+    document.getElementById("success").classList.add("hidden");
+    document.querySelectorAll(".field").forEach(f => f.classList.remove("err"));
+  });
+</script>
+</body>
+</html>

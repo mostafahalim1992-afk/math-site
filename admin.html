@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة مستر مصطفى | طلبات الطلبة</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B4A8F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="admin">
+<div id="site-header" class="site-header"></div>
+
+<main>
+  <section class="wrap hero">
+    <p class="eyebrow">لوحة المستر</p>
+    <h1>كل الطلبات في مكان واحد</h1>
+    <p class="lead">تشوف الطلب، تكتب الرد، والطالب يلاقيه في حسابه على الموقع.</p>
+  </section>
+
+  <!-- بوابة الدخول -->
+  <section class="wrap" id="gate" style="padding-bottom:8px">
+    <form class="form-card" id="gate-form">
+      <h3 class="card-title">دخول المستر</h3>
+      <p class="muted" style="margin-bottom:12px">بإيميلك وكلمة السر بتوع حسابك على الموقع.</p>
+      <div class="field">
+        <label for="a-email">الإيميل</label>
+        <input id="a-email" type="email" dir="ltr" placeholder="mostafahalim1992@gmail.com">
+        <div class="err-msg">اكتب إيميل صحيح.</div>
+      </div>
+      <div class="field">
+        <label for="a-pass">كلمة السر</label>
+        <input id="a-pass" type="password" dir="ltr" placeholder="••••••••">
+        <div class="err-msg">كلمة السر ٦ حروف على الأقل.</div>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">دخول</button>
+      <button class="btn btn-soft btn-block mt-2 hidden" id="demo-enter" type="button">دخول تجريبي كمستر مصطفى</button>
+    </form>
+  </section>
+
+  <!-- اللوحة -->
+  <section class="wrap hidden" id="dash" style="padding-bottom:8px">
+    <div class="card">
+      <div style="display:flex; align-items:center; gap:10px">
+        <span class="brand-mark" style="width:42px;height:42px">م</span>
+        <div style="min-width:0">
+          <div class="card-title" style="margin:0">أهلاً مستر مصطفى</div>
+          <p class="muted" id="dash-email" dir="ltr">—</p>
+        </div>
+      </div>
+      <div class="chips mt-2" id="dash-stats"></div>
+      <button class="btn btn-ghost btn-sm mt-3" id="a-out" type="button">تسجيل خروج</button>
+    </div>
+
+    <div class="filters mt-3" id="a-filters">
+      <button class="chip on" data-f="all">الكل</button>
+      <button class="chip" data-f="new">جديد</button>
+      <button class="chip" data-f="answered">تم الرد</button>
+      <button class="chip" data-f="closed">مقفول</button>
+    </div>
+
+    <div id="a-list" class="grid"></div>
+  </section>
+
+  <section class="wrap section" style="padding-top:12px">
+    <div class="card card-flat">
+      <h3 class="card-title">البورتفوليو</h3>
+      <p class="muted">أعمالك بتظهر في صفحة «شغلي». ضيف صورك و PDF في فولدر <code>assets/portfolio</code>، وبعدين ضيف سطر لكل عمل في <code>data/portfolio.json</code> (أو في مجموعة <code>portfolio</code> على Firestore).</p>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer" class="site-footer"></div>
+<nav id="bottom-nav" class="bottom-nav"></nav>
+
+<script type="module">
+  import { mountChrome, toast, fmtDate, esc, waLink, arNum } from "./assets/js/ui.js";
+  import { store, STATUS } from "./assets/js/store.js";
+  import { CONFIG, isDemo } from "./assets/js/config.js";
+  mountChrome("account");
+
+  const $ = (id) => document.getElementById(id);
+  let all = [], filter = "all";
+
+  if (isDemo) $("demo-enter").classList.remove("hidden");
+
+  const enter = async () => {
+    const email = CONFIG.adminEmails[0];
+    try { await store.signIn(email, "demo-admin"); }
+    catch { await store.signUp(email, "demo-admin", "مستر مصطفى"); }
+    await render();
+  };
+  $("demo-enter").onclick = enter;
+
+  $("gate-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = $("a-email").value.trim(), pass = $("a-pass").value;
+    const okE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email), okP = pass.length >= 6;
+    $("a-email").closest(".field").classList.toggle("err", !okE);
+    $("a-pass").closest(".field").classList.toggle("err", !okP);
+    if (!okE || !okP) return;
+    try {
+      await store.signIn(email, pass);
+      if (!store.isAdmin()) { toast("الحساب ده مش حساب مستر"); await store.signOut(); return; }
+      await render();
+    } catch (err) { toast(err.message || "مش قادر أسجل دخول"); }
+  });
+
+  $("a-out").onclick = async () => { await store.signOut(); await render(); };
+
+  function card(r) {
+    const s = STATUS[r.status] || STATUS.new;
+    return `
+      <div class="req-item" data-id="${r.id}">
+        <div class="req-top">
+          <span class="req-name">${esc(r.name)}</span>
+          <span class="pill pill-${s.tone}">${s.label}</span>
+        </div>
+        <div class="req-meta">
+          <span class="tag">${esc(r.year)}</span>
+          <span class="tag">${esc(r.subject)}</span>
+          <span class="tag">${esc(r.board)}</span>
+          <span class="tag">${esc(r.need)}</span>
+          <span class="tag">${esc(r.payment)}</span>
+        </div>
+        ${r.note ? `<div class="req-note">${esc(r.note)}</div>` : ""}
+        <div class="req-foot">
+          <a class="btn btn-wa btn-sm" href="${waLink("أهلاً " + r.name + "، وصلني طلبك على الموقع.", r.phone) || '#'}" target="_blank" rel="noopener">واتساب ${esc(r.phone)}</a>
+          <span class="req-code">${esc(r.code || "")} · ${fmtDate(r.createdAt)}</span>
+        </div>
+        <details class="mt-2">
+          <summary class="btn btn-soft btn-sm" style="display:inline-flex; list-style:none; cursor:pointer">الرد على الطلب</summary>
+          <div class="mt-3">
+            <div class="field">
+              <label>حالة الطلب</label>
+              <select class="a-status">
+                <option value="new" ${r.status === "new" ? "selected" : ""}>جديد</option>
+                <option value="answered" ${r.status === "answered" ? "selected" : ""}>تم الرد</option>
+                <option value="closed" ${r.status === "closed" ? "selected" : ""}>مقفول</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>الرد (الطالب بيشوفه في حسابه)</label>
+              <textarea class="a-reply" placeholder="اكتب الرد والمواعيد والسعر…">${esc(r.reply || "")}</textarea>
+            </div>
+            <button class="btn btn-primary btn-block a-save" type="button">حفظ الرد</button>
+          </div>
+        </details>
+      </div>`;
+  }
+
+  function paint() {
+    const rows = filter === "all" ? all : all.filter(r => r.status === filter);
+    $("a-list").innerHTML = rows.length ? rows.map(card).join("")
+      : `<div class="empty-card"><h3>مفيش طلبات هنا</h3><p>أول ما يوصل طلب، هيتحط في اللوحة دي.</p></div>`;
+    const c = { all: all.length, new: all.filter(r => r.status === "new").length, answered: all.filter(r => r.status === "answered").length };
+    $("dash-stats").innerHTML = `
+      <span class="chip chip-gold">${arNum(c.new)} جديد</span>
+      <span class="chip chip-brand">${arNum(c.answered)} تم الرد</span>
+      <span class="chip">${arNum(c.all)} إجمالي</span>`;
+    const firstNew = $("a-list").querySelector(".pill-new");
+    if (firstNew) firstNew.closest(".req-item").querySelector("details").open = true;
+  }
+
+  $("a-list").addEventListener("click", async (e) => {
+    const btn = e.target.closest(".a-save"); if (!btn) return;
+    const box = btn.closest(".req-item");
+    const status = box.querySelector(".a-status").value;
+    const reply = box.querySelector(".a-reply").value.trim();
+    btn.disabled = true; btn.textContent = "بيحفظ…";
+    try {
+      await store.replyToRequest(box.dataset.id, { status, reply });
+      toast("الرد اتحفظ والطالب هيشوفه");
+      await load();
+    } catch (err) { toast(err.message || "مش قادر أحفظ"); }
+    finally { btn.disabled = false; btn.textContent = "حفظ الرد"; }
+  });
+
+  $("a-filters").addEventListener("click", (e) => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    document.querySelectorAll("#a-filters .chip").forEach(c => c.classList.toggle("on", c === b));
+    filter = b.dataset.f; paint();
+  });
+
+  async function load() {
+    try { all = await store.listAllRequests(); } catch { all = []; }
+    paint();
+  }
+
+  async function render() {
+    const me = store.currentUser(), admin = store.isAdmin();
+    $("gate").classList.toggle("hidden", admin);
+    $("dash").classList.toggle("hidden", !admin);
+    if (!admin) return;
+    $("dash-email").textContent = me ? me.email : "";
+    await load();
+  }
+  await render();
+</script>
+</body>
+</html>

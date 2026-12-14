@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>شغلي | مستر مصطفى — نماذج شرح وحل امتحانات</title>
+<meta name="description" content="نماذج من شغل مستر مصطفى: أوراق شرح، ملخصات، وحل امتحانات رياضيات لـ IGCSE والثانوي.">
+<meta name="theme-color" content="#0B4A8F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="work">
+<div id="site-header" class="site-header"></div>
+
+<main>
+  <section class="wrap hero">
+    <p class="eyebrow">شغلي</p>
+    <h1>نماذج من الشرح والحل</h1>
+    <p class="lead">أوراق شرح، ملخصات قبل الامتحان، وحل امتحانات سابقة — صور وملفات PDF من الحصص.</p>
+  </section>
+
+  <section class="wrap">
+    <div class="filters" id="pf-filters">
+      <button class="chip on" data-f="all">الكل</button>
+      <button class="chip" data-f="شرح">شرح</button>
+      <button class="chip" data-f="مراجعة">مراجعة</button>
+      <button class="chip" data-f="حل امتحانات">حل امتحانات</button>
+      <button class="chip" data-f="تأسيس">تأسيس</button>
+    </div>
+  </section>
+
+  <section class="wrap section" style="padding-top:8px">
+    <div id="pf-grid" class="pf-grid"></div>
+
+    <div class="empty-card mt-3" id="pf-empty">
+      <h3>البورتفوليو لسه فاضي — وده مقصود</h3>
+      <p>الموقع جاهز ياخد أعمالك زي ما هي. أول ما تبعت صور أو PDF، بتتحول لعناصر بتظهر هنا تحت الفلاتر.</p>
+      <p class="mt-2">تحط الملفات في فولدر <code>assets/portfolio</code>، وبعدها تضيف سطر لكل عمل في <code>data/portfolio.json</code> بالحقول دي:</p>
+      <ul class="field-list">
+        <li><b>title</b> — عنوان العمل</li>
+        <li><b>type</b> — شرح / مراجعة / حل امتحانات / تأسيس</li>
+        <li><b>level</b> — السنة أو المستوى (AS Level مثلًا)</li>
+        <li><b>file</b> — مسار الصورة أو الـ PDF</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap section" style="padding-top:0">
+    <div class="card">
+      <h3 class="card-title">عايز تشوف شرح على منهجك؟</h3>
+      <p class="muted">ابعت السنة الدراسية والفرع اللي بتدرسهم، وأنا أبعته لك نماذج من نفس المنهج.</p>
+      <a class="btn btn-primary btn-block mt-3" href="request.html">اطلب حصة أو نموذج</a>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer" class="site-footer"></div>
+<nav id="bottom-nav" class="bottom-nav"></nav>
+
+<script type="module">
+  import { mountChrome, ICON } from "./assets/js/ui.js";
+  import { store } from "./assets/js/store.js";
+  mountChrome("work");
+
+  const grid = document.getElementById("pf-grid");
+  const empty = document.getElementById("pf-empty");
+  let items = [];
+  try { items = await store.listPortfolio(); } catch { items = []; }
+
+  const slots = (n) => Array.from({ length: n }, (_, i) => `
+    <div class="pf-slot">
+      <div class="ph-ico">${ICON.image}</div>
+      <div class="t">مكان عمل ${i + 1}</div>
+      <div class="s">صورة أو PDF</div>
+    </div>`).join("");
+
+  const render = (filter = "all") => {
+    const list = filter === "all" ? items : items.filter(i => i.type === filter);
+    if (list.length) {
+      empty.classList.add("hidden");
+      grid.innerHTML = list.map(i => `
+        <a class="pf-item" href="${i.file || "#"}">
+          <div class="thumb">${i.thumb ? `<img src="${i.thumb}" alt="">` : ICON.image}</div>
+          <div class="body"><div class="t">${i.title}</div><div class="s">${i.type} · ${i.level || ""}</div></div>
+        </a>`).join("");
+    } else {
+      empty.classList.remove("hidden");
+      grid.innerHTML = slots(4);
+    }
+  };
+  render();
+
+  document.getElementById("pf-filters").addEventListener("click", (e) => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    document.querySelectorAll("#pf-filters .chip").forEach(c => c.classList.toggle("on", c === b));
+    render(b.dataset.f);
+  });
+</script>
+</body>
+</html>

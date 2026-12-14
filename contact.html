@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تواصل | مستر مصطفى — واتساب وسوشيال ميديا</title>
+<meta name="description" content="كلّم مستر مصطفى على واتساب، أو من خلال فيسبوك وإنستجرام وتيك توك. حصص في مدينة نصر ومصر الجديدة وأونلاين.">
+<meta name="theme-color" content="#0B4A8F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="contact">
+<div id="site-header" class="site-header"></div>
+
+<main>
+  <section class="wrap hero">
+    <p class="eyebrow">تواصل</p>
+    <h1>كلّمني بالطريقة اللي تريحك</h1>
+    <p class="lead">واتساب أسرع حاجة. ولما حسابات فيسبوك وإنستجرام وتيك توك تتأكد، لينكاتها هتتحط هنا.</p>
+  </section>
+
+  <section class="wrap" style="padding-bottom:6px">
+    <div class="card" style="background:linear-gradient(160deg,#12813C,#1FAF54); border:0; color:#fff; box-shadow:0 14px 30px rgba(18,129,60,.24)">
+      <div style="display:flex; align-items:center; gap:10px">
+        <span style="width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.18);display:grid;place-items:center" id="wa-ico"></span>
+        <div>
+          <div style="font-size:12.5px; opacity:.9; font-weight:800">واتساب</div>
+          <div style="font-size:15px; font-weight:900" id="wa-num">الرقم هيتحدد قبل النشر</div>
+        </div>
+      </div>
+      <p style="font-size:13.5px; opacity:.94; margin-top:10px">ابعت اسمك والسنة الدراسية والفرع، وأنا أرد عليك بمواعيد وأسعار.</p>
+      <a class="btn btn-block mt-3" id="wa-btn" href="#" style="background:#fff; color:#0F6B33">افتح واتساب</a>
+    </div>
+  </section>
+
+  <section class="wrap section" style="padding-top:18px">
+    <div class="section-head"><h2>السوشيال</h2></div>
+    <div class="socials" id="socials"></div>
+  </section>
+
+  <section class="wrap section" style="padding-top:0">
+    <div class="section-head"><h2>الحصة التجريبية المجانية</h2></div>
+    <div class="card">
+      <div style="display:flex; align-items:center; gap:10px">
+        <span class="card-ico" style="margin:0" id="clock-ico"></span>
+        <div>
+          <div class="card-title" style="margin:0" id="trial-days">السبت والاتنين والأربع — ٤ لـ ٥ مساءً</div>
+          <p class="muted" id="trial-note">جروب مجاني للتجربة — تبعت رسالة واتساب وتاخد اللينك.</p>
+        </div>
+      </div>
+      <a class="btn btn-soft btn-block mt-3" id="trial-btn" href="#">احجز مكانك في التجربة</a>
+    </div>
+  </section>
+
+  <section class="wrap section" style="padding-top:0">
+    <div class="section-head"><h2>المكان</h2></div>
+    <div class="grid">
+      <div class="card card-flat">
+        <h3 class="card-title">حضوري</h3>
+        <p class="muted" id="places-text">مدينة نصر ومصر الجديدة (هليوبوليس) — العنوان بالتفصيل بعد تأكيد الموعد.</p>
+      </div>
+      <div class="card card-flat">
+        <h3 class="card-title">أونلاين</h3>
+        <p class="muted">Zoom أو Google Meet — في كل مصر.</p>
+      </div>
+    </div>
+    <div class="card mt-3">
+      <h3 class="card-title">تحب تبعت طلب مكتوب؟</h3>
+      <p class="muted">الفورم بيوصلك بالتفاصيل اللي محتاجها منك، وأرد عليه من لوحتي.</p>
+      <a class="btn btn-primary btn-block mt-3" href="request.html">اطلب حصة من الموقع</a>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer" class="site-footer"></div>
+<nav id="bottom-nav" class="bottom-nav"></nav>
+
+<script type="module">
+  import { mountChrome, ICON, setWa, waReady } from "./assets/js/ui.js";
+  import { CONFIG } from "./assets/js/config.js";
+  mountChrome("contact");
+
+  document.getElementById("wa-ico").innerHTML = ICON.wa;
+  document.getElementById("clock-ico").innerHTML = ICON.clock;
+  const numEl = document.getElementById("wa-num");
+  numEl.textContent = CONFIG.contact.whatsappDisplay;
+  numEl.style.direction = waReady() ? "ltr" : "rtl";
+  numEl.style.letterSpacing = waReady() ? ".5px" : "0";
+  setWa(document.getElementById("wa-btn"), "أهلاً مستر مصطفى، عايز أعرف مواعيد وأسعار الحصص.");
+  setWa(document.getElementById("trial-btn"), "أهلاً مستر مصطفى، عايز أحجز في الحصة التجريبية المجانية.");
+  document.getElementById("trial-days").textContent = CONFIG.trial.days;
+  document.getElementById("trial-note").textContent = CONFIG.trial.note;
+  document.getElementById("places-text").textContent =
+    CONFIG.places.inPerson.join(" و") + " — العنوان بالتفصيل بعد تأكيد الموعد.";
+
+  const rows = [
+    { key: "facebook", name: "فيسبوك", desc: "Mostafa's Math Hub", badge: "اللينك هيتأكد", cls: "si-fb", ico: "fb" },
+    { key: "instagram", name: "إنستجرام", desc: "@mostafasmathhub", badge: "اللينك هيتأكد", dir: "ltr", cls: "si-ig", ico: "ig" },
+    { key: "tiktok", name: "تيك توك", desc: "مفيش حساب لحد الآن", badge: "لسه مش متاح", cls: "si-tt", ico: "tt" }
+  ];
+  document.getElementById("socials").innerHTML = rows.map(r => {
+    const url = CONFIG.social[r.key];
+    const off = !url;
+    return `
+      <a class="social ${off ? "is-off" : ""}" href="${off ? "#" : url}" ${off ? 'aria-disabled="true"' : 'target="_blank" rel="noopener"'}>
+        <span class="si ${r.cls}">${ICON[r.ico]}</span>
+        <span>
+          <span class="st">${r.name}${off ? ` <span class="badge-note">${r.badge}</span>` : ""}</span>
+          <span class="sd"${r.dir ? " dir='ltr'" : ""}>${r.desc}</span>
+        </span>
+        <span class="go">${ICON.arrow}</span>
+      </a>`;
+  }).join("");
+</script>
+</body>
+</html>
